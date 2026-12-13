@@ -63,3 +63,89 @@ const images = [
     description: 'Lighthouse Coast Sea',
   },
 ];
+
+const galleryEl = document.querySelector('.gallery');
+
+const galleryMarkup = createGalleryMarkup(images);
+renderGallery(galleryEl, galleryMarkup);
+
+GLightbox({
+  selector: '.gallery-link',
+  loop: true,
+});
+
+function createCardMarkup({ preview, original, description }) {
+  return `
+      <li class="gallery-item">
+      <a class="gallery-link" href="${original}" data-description="${description}">
+        <img
+          class="gallery-image"
+          src="${preview}"
+          alt="${description}"
+        />
+      </a>
+    </li>
+`;
+}
+
+function createGalleryMarkup(cards) {
+  return cards.map(card => createCardMarkup(card)).join('');
+}
+
+function renderGallery(outputEl, markup) {
+  outputEl.innerHTML = markup;
+}
+const form = document.querySelector('.feedback-form');
+
+const LS_KEY = 'feedback-form-state';
+
+let formState = {
+  email: '',
+  message: '',
+};
+
+getStorage();
+
+form.addEventListener('input', inputHandler);
+form.addEventListener('submit', submitHandler);
+
+function inputHandler(e) {
+  formState[e.target.name] = e.target.value.trim();
+
+  localStorage.setItem(LS_KEY, JSON.stringify(formState));
+}
+
+function getStorage() {
+  const savedFormData = localStorage.getItem(LS_KEY);
+
+  if (!savedFormData) {
+    return;
+  }
+
+  const { email, message } = form.elements;
+
+  formState = JSON.parse(savedFormData);
+
+  email.value = formState.email;
+  message.value = formState.message;
+}
+
+function submitHandler(e) {
+  e.preventDefault();
+
+  const submittedData = new FormData(e.target);
+  formState.email = submittedData.get('email').trim();
+  formState.message = submittedData.get('message').trim();
+
+  if (!formState.email || !formState.message) {
+    alert('Fill please all fields');
+    return;
+  }
+
+  console.log(formState);
+
+  e.target.reset();
+  localStorage.removeItem(LS_KEY);
+  formState.email = '';
+  formState.message = '';
+}
