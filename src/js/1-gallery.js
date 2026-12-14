@@ -64,6 +64,9 @@ const images = [
   },
 ];
 
+import GLightbox from 'glightbox';
+import 'glightbox/dist/css/glightbox.min.css';
+
 const galleryEl = document.querySelector('.gallery');
 
 const galleryMarkup = createGalleryMarkup(images);
