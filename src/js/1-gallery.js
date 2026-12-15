@@ -1,3 +1,6 @@
+import GLightbox from 'glightbox';
+import 'glightbox/dist/css/glightbox.min.css';
+
 const images = [
   {
     preview:
@@ -63,9 +66,6 @@ const images = [
     description: 'Lighthouse Coast Sea',
   },
 ];
-
-import GLightbox from 'glightbox';
-import 'glightbox/dist/css/glightbox.min.css';
 
 const galleryEl = document.querySelector('.gallery');
 
